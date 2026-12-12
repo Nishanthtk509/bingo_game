@@ -1,0 +1,1247 @@
+
+/* =========================================
+   BINGO ROOM SETUP - GAMING LOBBY
+========================================= */
+
+.room-lobby {
+  --lobby-bg: #080b16;
+  --lobby-card: #111629;
+  --lobby-border: rgba(255, 255, 255, 0.09);
+  --lobby-purple: #8b5cf6;
+  --lobby-cyan: #22d3ee;
+  --lobby-text: #f8fafc;
+  --lobby-muted: #929bb1;
+
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--lobby-text);
+  background: var(--lobby-bg);
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.lobby-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lobby-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.13;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 55px 55px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.lobby-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.19;
+}
+
+.glow-one {
+  top: -220px;
+  left: -150px;
+  background: #7c3aed;
+}
+
+.glow-two {
+  right: -200px;
+  bottom: -150px;
+  background: #0891b2;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.lobby-topbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px 6%;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.lobby-back-link,
+.lobby-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #aab3c8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s ease;
+}
+
+.lobby-back-link:hover,
+.lobby-breadcrumb:hover {
+  color: white;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.lobby-main {
+  width: min(1160px, 90%);
+  margin: 0 auto;
+  padding: 28px 0 65px;
+}
+
+.lobby-breadcrumb {
+  margin-bottom: 35px;
+}
+
+.lobby-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(480px, 540px);
+  align-items: center;
+  gap: 55px;
+}
+
+/* =========================================
+   LEFT SECTION
+========================================= */
+
+.lobby-intro {
+  min-width: 0;
+}
+
+.lobby-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid rgba(34,211,238,.22);
+  border-radius: 50px;
+  color: #67e8f9;
+  background: rgba(34,211,238,.07);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 12px #34d399;
+  animation: livePulse 1.6s infinite;
+}
+
+@keyframes livePulse {
+  50% {
+    opacity: .4;
+    box-shadow: 0 0 3px #34d399;
+  }
+}
+
+/* =========================================
+   BINGO ILLUSTRATION
+========================================= */
+
+.lobby-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 310px;
+  height: 245px;
+  margin: 20px auto 25px;
+}
+
+.visual-orbit {
+  position: absolute;
+  width: 225px;
+  height: 225px;
+  border: 1px solid rgba(139,92,246,.24);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  transform: rotateX(65deg) rotate(-25deg);
+}
+
+.orbit-two {
+  width: 270px;
+  height: 170px;
+  transform: rotate(35deg);
+  border-color: rgba(34,211,238,.18);
+}
+
+.visual-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 112px;
+  height: 152px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #222b49, #11172a);
+  box-shadow: 0 20px 50px rgba(0,0,0,.35);
+}
+
+.visual-card-back {
+  transform: translate(55px, -7px) rotate(13deg);
+  opacity: .6;
+}
+
+.visual-card-back span {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 9px;
+  color: #c4b5fd;
+  background: rgba(139,92,246,.18);
+  font-weight: 800;
+}
+
+.visual-card-front {
+  z-index: 1;
+  transform: translateX(-20px) rotate(-9deg);
+  background: linear-gradient(145deg, #29244c, #14172b);
+}
+
+.bingo-letter {
+  color: #a78bfa;
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.bingo-number {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 2px solid rgba(34,211,238,.5);
+  border-radius: 17px;
+  color: white;
+  background: rgba(34,211,238,.12);
+  font-size: 28px;
+  font-weight: 900;
+  box-shadow: 0 0 25px rgba(34,211,238,.13);
+}
+
+.bingo-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.bingo-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b5cf6;
+}
+
+.visual-floating-icon {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 14px;
+  color: #c4b5fd;
+  background: #202440;
+  box-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+.floating-one {
+  top: 16px;
+  right: 34px;
+  animation: floatIcon 4s ease-in-out infinite;
+}
+
+.floating-two {
+  bottom: 16px;
+  left: 34px;
+  color: #fbbf24;
+  animation: floatIcon 4.5s ease-in-out infinite;
+}
+
+.floating-three {
+  top: 60px;
+  left: 13px;
+  color: #67e8f9;
+  animation: floatIcon 3.7s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* =========================================
+   INTRO TEXT
+========================================= */
+
+.lobby-kicker {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.lobby-intro-text h1 {
+  max-width: 520px;
+  margin: 13px 0 17px;
+  color: #f8fafc;
+  font-size: clamp(38px, 4.5vw, 57px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -2.5px;
+}
+
+.lobby-intro-text h1 span {
+  color: transparent;
+  background: linear-gradient(100deg, #a78bfa, #22d3ee);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.lobby-intro-text p {
+  max-width: 440px;
+  margin: 0;
+  color: var(--lobby-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.lobby-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.lobby-feature {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.feature-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 39px;
+  height: 39px;
+  border: 1px solid rgba(139,92,246,.2);
+  border-radius: 12px;
+  color: #c4b5fd;
+  background: rgba(139,92,246,.1);
+}
+
+.lobby-feature strong,
+.lobby-feature span {
+  display: block;
+}
+
+.lobby-feature strong {
+  margin-bottom: 4px;
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.lobby-feature span {
+  color: #7e8aa4;
+  font-size: 10px;
+}
+
+/* =========================================
+   RIGHT SETUP CARD
+========================================= */
+
+.lobby-form-section {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.room-setup-card {
+  width: 100%;
+  padding: 34px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(24,31,54,.96),
+    rgba(13,18,34,.97)
+  );
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter: blur(20px);
+}
+
+/* Card header */
+
+.setup-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 27px;
+}
+
+.setup-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border: 1px solid rgba(139,92,246,.3);
+  border-radius: 16px;
+  color: #c4b5fd;
+  background: linear-gradient(
+    135deg,
+    rgba(139,92,246,.25),
+    rgba(34,211,238,.12)
+  );
+}
+
+.setup-header-text > span {
+  color: #a78bfa;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.setup-header-text h2 {
+  margin: 4px 0;
+  color: white;
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -.7px;
+}
+
+.setup-header-text p {
+  margin: 0;
+  color: #8994aa;
+  font-size: 12px;
+}
+
+/* =========================================
+   CREATE / JOIN TABS
+========================================= */
+
+.play-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px;
+  background: rgba(0,0,0,.2);
+}
+
+.play-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  color: #929bb1;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.play-tabs button:hover {
+  color: white;
+  background: rgba(255,255,255,.04);
+}
+
+.play-tabs button.active {
+  border-color: rgba(167,139,250,.4);
+  color: white;
+  background: linear-gradient(
+    110deg,
+    rgba(139,92,246,.32),
+    rgba(34,211,238,.16)
+  );
+  box-shadow: 0 5px 18px rgba(139,92,246,.12);
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.play-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Join mode: name and code side by side */
+.play-form.join-mode {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 23px;
+}
+
+/* Input labels */
+
+.lobby-label {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  color: #dce3f0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   INPUT BOXES
+========================================= */
+
+.lobby-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+  height: 62px;
+  padding: 0 17px;
+
+  box-sizing: border-box;
+  border: none !important;
+  border-radius: 15px;
+
+  color: #8b9ab5;
+  background: rgba(4,8,20,.75);
+  box-shadow: none !important;
+
+  transition:
+    background .25s ease,
+    box-shadow .25s ease;
+}
+
+.lobby-input-wrap:focus-within {
+  border: none !important;
+  background: rgba(15,21,42,.95);
+  box-shadow: 0 0 0 2px rgba(139,92,246,.45) !important;
+}
+
+.lobby-input-wrap > svg {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  color: #929fbd;
+}
+
+/* Actual input */
+
+.lobby-input-wrap input {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+.lobby-input-wrap input::placeholder {
+  color: #69748d;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+/* Room code */
+
+.code-wrap {
+  gap: 10px;
+}
+
+.code-input {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase;
+}
+
+.code-input::placeholder {
+  font-size: 12px !important;
+  letter-spacing: 2px !important;
+}
+
+/* Room code helper text */
+
+.room-code-label small {
+  color: #8994aa;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.lobby-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid rgba(248,113,113,.2);
+  border-radius: 10px;
+  color: #fca5a5;
+  background: rgba(239,68,68,.09);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.lobby-error > span {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  color: #fff;
+  background: #ef4444;
+  font-weight: 900;
+}
+
+/* In join mode, button and error use full row */
+
+.play-form.join-mode .lobby-submit,
+.play-form.join-mode .lobby-error {
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.lobby-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 62px;
+  margin-top: 3px;
+  padding: 0 24px;
+
+  border: none;
+  border-radius: 15px;
+
+  color: white;
+  background: linear-gradient(
+    105deg,
+    #853cf5,
+    #625cf4 55%,
+    #08a6cf
+  );
+
+  box-shadow: 0 10px 28px rgba(124,58,237,.25);
+
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    opacity .25s ease;
+}
+
+.lobby-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 35px rgba(124,58,237,.4);
+}
+
+.lobby-submit:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.lobby-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Loading spinner */
+
+.button-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   BOTTOM BENEFITS
+========================================= */
+
+.setup-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 17px;
+}
+
+.setup-divider::before,
+.setup-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.08);
+}
+
+.setup-divider span {
+  color: #77839b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.setup-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.setup-benefits > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 42px;
+  padding: 5px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 9px;
+  color: #aab4c8;
+  background: rgba(255,255,255,.025);
+  font-size: 10px;
+}
+
+.setup-benefits svg {
+  flex-shrink: 0;
+  color: #a78bfa;
+}
+
+.setup-security {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+  color: #77849c;
+  font-size: 10px;
+}
+
+.setup-security svg {
+  color: #34d399;
+}
+
+.lobby-bottom-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 19px;
+  color: #77849c;
+  font-size: 11px;
+}
+
+.lobby-bottom-note svg {
+  color: #a78bfa;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+  .lobby-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
+    gap: 35px;
+  }
+
+  .room-setup-card {
+    padding: 27px;
+  }
+}
+
+/* =========================================
+   MOBILE / SMALL TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .lobby-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .lobby-intro {
+    text-align: center;
+  }
+
+  .lobby-intro-text h1,
+  .lobby-intro-text p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .lobby-features {
+    justify-content: center;
+  }
+
+  .lobby-form-section {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .room-setup-card {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .lobby-topbar {
+    padding: 17px 5%;
+  }
+
+  .lobby-main {
+    width: 90%;
+    padding-top: 22px;
+  }
+
+  .lobby-breadcrumb {
+    margin-bottom: 22px;
+    font-size: 11px;
+  }
+
+  .lobby-intro-text h1 {
+    font-size: 39px;
+    letter-spacing: -1.7px;
+  }
+
+  .lobby-intro-text p {
+    font-size: 12px;
+  }
+
+  .lobby-visual {
+    transform: scale(.88);
+    margin: 5px auto 10px;
+  }
+
+  .lobby-features {
+    gap: 16px;
+    margin-top: 23px;
+  }
+
+  .lobby-feature {
+    text-align: left;
+  }
+
+  .room-setup-card {
+    padding: 23px 18px;
+    border-radius: 19px;
+  }
+
+  .setup-header-text h2 {
+    font-size: 21px;
+  }
+
+  .play-tabs {
+    gap: 5px;
+    margin-bottom: 24px;
+  }
+
+  .play-tabs button {
+    min-height: 48px;
+    gap: 6px;
+    padding: 6px;
+    font-size: 11px;
+  }
+
+  /* Stack both inputs on mobile */
+  .play-form.join-mode {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .play-form.join-mode .lobby-submit,
+  .play-form.join-mode .lobby-error {
+    grid-column: auto;
+  }
+
+  .lobby-input-wrap {
+    height: 59px;
+    padding: 0 15px;
+  }
+
+  .lobby-submit {
+    min-height: 58px;
+    font-size: 14px;
+  }
+
+  .setup-benefits {
+    gap: 5px;
+  }
+
+  .setup-benefits > div {
+    gap: 4px;
+    font-size: 9px;
+  }
+
+  .lobby-bottom-note {
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+  .room-setup-card {
+    padding: 20px 14px;
+  }
+
+  .setup-card-header {
+    gap: 11px;
+  }
+
+  .setup-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .setup-header-text h2 {
+    font-size: 19px;
+  }
+
+  .play-tabs button {
+    font-size: 10px;
+  }
+
+  .lobby-input-wrap {
+    padding: 0 12px;
+  }
+
+  .setup-benefits > div {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .room-lobby *,
+  .room-lobby *::before,
+  .room-lobby *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* =========================================
+   FINAL INPUT & BUTTON LAYOUT FIX
+========================================= */
+
+/* Keep all form elements within the card */
+.room-setup-card,
+.play-form,
+.lobby-label {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.play-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 22px;
+}
+
+/* Keep inputs stacked in both Create and Join modes */
+.play-form.join-mode {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Input labels */
+.lobby-label {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  font-size: 13px;
+}
+
+/* Input containers */
+.lobby-input-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  gap: 13px;
+
+  border: none !important;
+  border-radius: 13px;
+  background: rgba(5, 9, 24, 0.85);
+  box-shadow: none !important;
+}
+
+/* Focus effect */
+.lobby-input-wrap:focus-within {
+  background: rgba(15, 21, 42, 0.98);
+  border: none !important;
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.4) !important;
+}
+
+/* Input fields */
+.lobby-input-wrap input {
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* Placeholder */
+.lobby-input-wrap input::placeholder {
+  color: #68748d;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Room code */
+.code-input {
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  letter-spacing: 4px !important;
+}
+
+/* Helper text */
+.room-code-label small {
+  margin-top: -2px;
+  color: #8994aa;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Error message takes full width */
+.play-form.join-mode .lobby-error {
+  width: 100%;
+}
+
+/* Submit button */
+.lobby-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  height: 60px;
+  min-height: 60px;
+  margin: 2px 0 0;
+  padding: 0 22px;
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 13px;
+
+  color: #ffffff;
+  background: linear-gradient(
+    105deg,
+    #853cf5,
+    #625cf4 55%,
+       #7048ff;
+  );
+
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.25);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lobby-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(124, 58, 237, 0.4);
+}
+
+.lobby-submit:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lobby-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Desktop */
+@media (min-width: 901px) {
+  .lobby-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(440px, 520px);
+    gap: 45px;
+  }
+
+  .lobby-form-section {
+    width: 100%;
+    max-width: 520px;
+    margin: 0;
+  }
+
+  .room-setup-card {
+    width: 100%;
+    padding: 34px;
+  }
+
+  .lobby-input-wrap {
+    height: 62px;
+    min-height: 62px;
+  }
+
+  .lobby-submit {
+    height: 62px;
+    min-height: 62px;
+  }
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+  .lobby-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-form-section {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .room-setup-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .room-setup-card {
+    padding: 23px 18px;
+  }
+
+  .play-form,
+  .play-form.join-mode {
+    gap: 19px;
+  }
+
+  .lobby-input-wrap {
+    height: 56px;
+    min-height: 56px;
+    padding: 0 14px;
+  }
+
+  .lobby-submit {
+    height: 56px;
+    min-height: 56px;
+    font-size: 14px;
+  }
+}
